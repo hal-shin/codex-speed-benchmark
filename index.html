@@ -1278,14 +1278,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <a class="nav-link" href="#runs">Run log</a>
       <a class="nav-link" href="#method">Method</a>
     </nav>
-    <details class="mobile-nav lg:hidden">
-      <summary class="secondary-button">Menu</summary>
-      <nav aria-label="Report sections on mobile" class="flex flex-col gap-1">
-        <a class="nav-link" href="#overview">Overview</a>
-        <a class="nav-link" href="#runs">Run log</a>
-        <a class="nav-link" href="#method">Method</a>
-      </nav>
-    </details>
+    <div class="flex flex-wrap items-center justify-end gap-x-4 gap-y-1">
+      <span class="font-mono text-sm tracking-tight text-muted">GPT‑6.2 Sol and Astra</span>
+      <details class="mobile-nav lg:hidden">
+        <summary class="secondary-button">Menu</summary>
+        <nav aria-label="Report sections on mobile" class="flex flex-col gap-1">
+          <a class="nav-link" href="#overview">Overview</a>
+          <a class="nav-link" href="#runs">Run log</a>
+          <a class="nav-link" href="#method">Method</a>
+        </nav>
+      </details>
+    </div>
   </div>
 </header>
 <main class="isolate">
@@ -1295,8 +1298,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="flex min-w-0 flex-col justify-center gap-5">
           <p class="font-mono text-sm tracking-tight text-muted">November 26–27, 2026</p>
           <h1 id="report-title" class="max-w-[19ch] text-5xl font-semibold tracking-tight text-balance sm:text-6xl lg:text-[4.35rem]">How fast is<br class="max-sm:hidden"> Ultrafast?</h1>
-          <p class="max-w-[51ch] text-base text-pretty text-muted sm:text-lg">Standard and Ultrafast runtimes for Codex CLI and T3 Code, with ACP Standard runs for reference.</p>
-          <p class="hero-meta flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-ink/10 pt-4 text-base text-muted sm:text-sm"><span>Same Mac</span><span aria-hidden="true">·</span><span>High reasoning</span><span aria-hidden="true">·</span><span>Ethernet comparisons</span></p>
+          <p class="max-w-[51ch] text-base text-pretty text-muted sm:text-lg">GPT‑6.2 Sol runtimes at Standard and Ultrafast in Codex CLI and T3 Code, with ACP Standard runs for reference.</p>
+          <p class="hero-meta flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-ink/10 pt-4 text-base text-muted sm:text-sm"><span>Same Mac</span><span>High reasoning</span></p>
         </div>
         <div class="spotlight flex min-w-0 flex-col justify-between gap-6 rounded-2xl p-6 text-white sm:p-8">
           <p class="font-mono text-sm tracking-tight text-lime">Native CLI / Long coding</p>
@@ -1326,7 +1329,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </div>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-3 text-base text-muted sm:text-sm">
-            <p>Time to completion · Lower is faster</p>
+            <p>Time to completion with GPT‑6.2 Sol. Lower is faster.</p>
             <ul class="flex flex-wrap items-center gap-x-4 gap-y-2" role="list">
               <li class="flex items-center gap-2"><i class="size-2.5 rounded-full bg-evergreen" aria-hidden="true"></i>Native CLI</li>
               <li class="flex items-center gap-2"><i class="size-2.5 rounded-full bg-chart-lime" aria-hidden="true"></i>T3 Code</li>
@@ -1337,7 +1340,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <aside class="effect-panel flex min-w-0 flex-col gap-5 rounded-2xl border border-ink/10 bg-mist p-5 sm:p-6" aria-labelledby="speedup-title">
           <div class="flex flex-col gap-1.5">
             <h2 id="speedup-title" class="text-xl font-semibold">Ultrafast speedup</h2>
-            <p class="text-base text-muted sm:text-sm">Standard time divided by Ultrafast time.</p>
+            <p class="text-base text-muted sm:text-sm">GPT‑6.2 Sol Standard time divided by Ultrafast time.</p>
           </div>
           <table class="w-full border-collapse text-left tabular-nums">
             <thead class="text-base text-muted sm:text-sm"><tr><th scope="col" class="pb-2 font-medium">Workload</th><th scope="col" class="pb-2 text-right font-medium whitespace-nowrap">Native CLI</th><th scope="col" class="pb-2 text-right font-medium whitespace-nowrap">T3 Code</th></tr></thead>
@@ -1365,7 +1368,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </div>
           <label class="sr-only" for="work-filter">Workload</label>
           <select class="filter-field" id="work-filter">
-            <option value="all">All workloads</option><option value="stream">Text streaming</option><option value="short">Short coding</option><option value="medium">Medium coding</option><option value="long">Long coding</option><option value="ui">Local UI</option><option value="preflight">Preflight</option>
+            <option value="all">All workloads</option><option value="short">Short coding</option><option value="medium">Medium coding</option><option value="long">Long coding</option><option value="ui">Local UI</option>
           </select>
           <label class="sr-only" for="speed-filter">Speed</label>
           <select class="filter-field" id="speed-filter">
@@ -1376,8 +1379,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="-mx-4 -my-2 overflow-x-auto whitespace-nowrap sm:-mx-6 lg:-mx-8">
         <div class="inline-block min-w-full px-4 py-2 align-middle sm:px-6 lg:px-8">
           <table class="run-table w-full border-collapse text-left">
-            <caption class="sr-only">Benchmark runs by client, workload, speed and outcome</caption>
-            <thead><tr><th scope="col">Workload</th><th scope="col">Client</th><th scope="col">Speed</th><th scope="col">Connection</th><th scope="col" class="text-right">Elapsed</th><th scope="col">Outcome</th><th scope="col"><div class="sr-only">Evidence</div></th></tr></thead>
+            <caption class="sr-only">Benchmark runs by client, workload, model, speed and outcome</caption>
+            <thead><tr><th scope="col">Workload</th><th scope="col">Client</th><th scope="col">Speed</th><th scope="col">Model</th><th scope="col" class="text-right">Elapsed</th><th scope="col">Outcome</th><th scope="col"><div class="sr-only">Evidence</div></th></tr></thead>
             <tbody id="run-rows"></tbody>
           </table>
         </div>
@@ -1398,7 +1401,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="grid gap-6 lg:grid-cols-3 lg:gap-9">
         <div class="flex flex-col gap-2.5">
           <h3 class="text-lg font-semibold">Workloads</h3>
-          <p class="text-base text-pretty text-muted">GPT‑6 Astra produced 100 numbered instructions without tools. GPT‑6.2 Sol handled the coding and UI fixtures. On the T3 medium fixture at Standard High, GPT‑6.2 Sol took 1m 58.9s and GPT‑6.2 Astra took 52.3s.</p>
+          <p class="text-base text-pretty text-muted">GPT‑6.2 Sol handled the coding and local browser tasks. A separate T3 Code run tested GPT‑6.2 Astra on the medium coding task at Standard speed. It took 52.3s, and the GPT‑6.2 Sol run took 1m 58.9s.</p>
         </div>
         <div class="flex flex-col gap-2.5 border-t border-ink/10 pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-9">
           <h3 class="text-lg font-semibold">Timing and settings</h3>
@@ -1430,15 +1433,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 </dialog>
 <noscript><p class="shell py-4 text-base">Turn on JavaScript to use the filters and charts..</p></noscript>
-<script id="benchmark-data" type="application/json">[{"id":"cli-long-ultrafast-4bk9x2r2","client":"cli","workload":"long","speed":"ultrafast","network":"ethernet","model":"gpt-6.2-sol","reasoning":"high","permissions":"workspace-write","elapsed":117.723,"status":"passed","checks":8,"tier_evidence":"CLI request","output_words":120,"tool_count":18,"note":""},{"id":"cli-long-standard-gtcvs8dn","client":"cli","workload":"long","speed":"standard","network":"ethernet","model":"gpt-6.2-sol","reasoning":"high","permissions":"workspace-write","elapsed":431.125,"status":"passed","checks":8,"tier_evidence":"CLI request","output_words":137,"tool_count":23,"note":""},{"id":"cli-medium-ultrafast-rl8t3n5y","client":"cli","workload":"medium","speed":"ultrafast","network":"ethernet","model":"gpt-6.2-sol","reasoning":"high","permissions":"workspace-write","elapsed":31.821,"status":"passed","checks":3,"tier_evidence":"CLI request","output_words":85,"tool_count":11,"note":""},{"id":"cli-medium-standard-kxx23mc1","client":"cli","workload":"medium","speed":"standard","network":"ethernet","model":"gpt-6.2-sol","reasoning":"high","permissions":"workspace-write","elapsed":93.107,"status":"passed","checks":3,"tier_evidence":"CLI request","output_words":82,"tool_count":11,"note":""},{"id":"cli-short-ultrafast-qf03n1iu","client":"cli","workload":"short","speed":"ultrafast","network":"ethernet","model":"gpt-6.2-sol","reasoning":"high","permissions":"workspace-write","elapsed":11.822,"status":"passed","checks":2,"tier_evidence":"CLI request","output_words":71,"tool_count":7,"note":""},{"id":"cli-short-standard-iyjqzty0","client":"cli","workload":"short","speed":"standard","network":"ethernet","model":"gpt-6.2-sol","reasoning":"high","permissions":"workspace-write","elapsed":39.148,"status":"passed","checks":2,"tier_evidence":"CLI request","output_words":66,"tool_count":12,"note":""},{"id":"cli-ultrafast-6ciux0kb","client":"cli","workload":"stream","speed":"ultrafast","network":"ethernet","model":"gpt-6-astra","reasoning":"high","permissions":null,"elapsed":18.324,"status":"passed","checks":null,"tier_evidence":"CLI request","output_words":1634,"tool_count":0,"note":"Numbered lines 001–100 verified."},{"id":"cli-standard-ctk556th","client":"cli","workload":"stream","speed":"standard","network":"ethernet","model":"gpt-6-astra","reasoning":"high","permissions":null,"elapsed":115.057,"status":"passed","checks":null,"tier_evidence":"CLI request","output_words":1702,"tool_count":0,"note":"Numbered lines 001–100 verified."},{"id":"acp-long-3sgvpobn","client":"acp","workload":"long","speed":"standard","network":"ethernet","model":"gpt-6.2-sol","reasoning":"high","permissions":"workspace-write","elapsed":330.62,"status":"flagged","checks":8,"tier_evidence":"ACP session option","output_words":null,"tool_count":13,"note":"The runner cancelled 1 permission request. Fixture tests and independent checks passed."},{"id":"acp-medium-18gjt6uk","client":"acp","workload":"medium","speed":"standard","network":"ethernet","model":"gpt-6.2-sol","reasoning":"high","permissions":"workspace-write","elapsed":96.453,"status":"passed","checks":3,"tier_evidence":"ACP session option","output_words":null,"tool_count":12,"note":""},{"id":"acp-short-ni4s5v75","client":"acp","workload":"short","speed":"standard","network":"ethernet","model":"gpt-6.2-sol","reasoning":"high","permissions":"workspace-write","elapsed":32.793,"status":"passed","checks":2,"tier_evidence":"ACP session option","output_words":null,"tool_count":9,"note":""},{"id":"acp-stream-i4g56_k6","client":"acp","workload":"stream","speed":"standard","network":"ethernet","model":"gpt-6-astra","reasoning":"high","permissions":"workspace-write","elapsed":104.389,"status":"passed","checks":null,"tier_evidence":"ACP session option","output_words":1704,"tool_count":0,"note":"Numbered lines 001–100 verified."},{"id":"t3-stream-ultrafast","client":"t3","workload":"stream","speed":"ultrafast","model":"gpt-6-astra","reasoning":"high","network":"ethernet","elapsed":20.581,"status":"passed","tool_count":0,"output_words":1703,"output_rate":113.391754396283,"tier_evidence":"Codex app-server acknowledgement","note":"Numbered lines 001–100 verified."},{"id":"t3-stream-standard","client":"t3","workload":"stream","speed":"standard","model":"gpt-6-astra","reasoning":"high","network":"ethernet","elapsed":107.495,"status":"passed","tool_count":0,"output_words":1625,"output_rate":18.984150212088554,"tier_evidence":"Codex app-server acknowledgement","note":"Numbered lines 001–100 verified."},{"id":"t3-09","client":"t3","workload":"ui","speed":"ultrafast","model":"gpt-6.2-sol","reasoning":"high","network":"ethernet","permissions":"Full Access","elapsed":63.289,"status":"passed","checks":2,"tier_evidence":"Codex app-server acknowledgement","note":"2 browser clicks verified."},{"id":"t3-08","client":"t3","workload":"ui","speed":"standard","model":"gpt-6.2-sol","reasoning":"high","network":"ethernet","permissions":"Full Access","elapsed":93.746,"status":"passed","checks":2,"tier_evidence":"Codex app-server acknowledgement","note":"2 browser clicks verified."},{"id":"t3-07","client":"t3","workload":"long","speed":"ultrafast","model":"gpt-6.2-sol","reasoning":"high","network":"ethernet","permissions":"Full Access","elapsed":128.97,"status":"passed","checks":8,"tier_evidence":"Codex app-server acknowledgement","note":"The grading shell could not bind loopback. T3 ran the live integration suite and the independent grader tested HTTP in-process."},{"id":"t3-06","client":"t3","workload":"long","speed":"standard","model":"gpt-6.2-sol","reasoning":"high","network":"ethernet","permissions":"Full Access","elapsed":427.514,"status":"passed","checks":8,"tier_evidence":"Codex app-server acknowledgement","note":"The grading shell could not bind loopback. T3 ran the live integration suite and the independent grader tested HTTP in-process."},{"id":"t3-05","client":"t3","workload":"medium","speed":"standard","model":"gpt-6.2-astra","reasoning":"high","network":"ethernet","permissions":"Full Access","elapsed":52.312,"status":"passed","checks":3,"tier_evidence":"Codex app-server acknowledgement","note":""},{"id":"t3-04","client":"t3","workload":"medium","speed":"ultrafast","model":"gpt-6.2-sol","reasoning":"high","network":"ethernet","permissions":"Full Access","elapsed":30.898,"status":"passed","checks":3,"tier_evidence":"Codex app-server acknowledgement","note":""},{"id":"t3-03","client":"t3","workload":"medium","speed":"standard","model":"gpt-6.2-sol","reasoning":"high","network":"ethernet","permissions":"Full Access","elapsed":118.892,"status":"passed","checks":3,"tier_evidence":"Codex app-server acknowledgement","note":""},{"id":"t3-02","client":"t3","workload":"short","speed":"ultrafast","model":"gpt-6.2-sol","reasoning":"high","network":"ethernet","permissions":"Full Access","elapsed":15.928,"status":"passed","checks":2,"tier_evidence":"Codex app-server acknowledgement","note":""},{"id":"t3-01","client":"t3","workload":"short","speed":"standard","model":"gpt-6.2-sol","reasoning":"high","network":"ethernet","permissions":"Full Access","elapsed":28.301,"status":"passed","checks":2,"tier_evidence":"Codex app-server acknowledgement","note":""},{"id":"acp-work-preflight","client":"acp","workload":"preflight","status":"blocked","note":"Workspace routing discovery failed in the managed shell. A later macOS Terminal probe opened an authenticated session."},{"id":"t3-short-pilot","client":"t3","workload":"short","status":"interrupted","note":"The short pilot was interrupted and excluded from the benchmark."}]</script>
+<script id="benchmark-data" type="application/json">[{"id":"cli-long-ultrafast-4bk9x2r2","client":"cli","workload":"long","speed":"ultrafast","network":"ethernet","model":"gpt-6.2-sol","reasoning":"high","permissions":"workspace-write","elapsed":117.723,"status":"passed","checks":8,"tier_evidence":"CLI request","output_words":120,"tool_count":18,"note":""},{"id":"cli-long-standard-gtcvs8dn","client":"cli","workload":"long","speed":"standard","network":"ethernet","model":"gpt-6.2-sol","reasoning":"high","permissions":"workspace-write","elapsed":431.125,"status":"passed","checks":8,"tier_evidence":"CLI request","output_words":137,"tool_count":23,"note":""},{"id":"cli-medium-ultrafast-rl8t3n5y","client":"cli","workload":"medium","speed":"ultrafast","network":"ethernet","model":"gpt-6.2-sol","reasoning":"high","permissions":"workspace-write","elapsed":31.821,"status":"passed","checks":3,"tier_evidence":"CLI request","output_words":85,"tool_count":11,"note":""},{"id":"cli-medium-standard-kxx23mc1","client":"cli","workload":"medium","speed":"standard","network":"ethernet","model":"gpt-6.2-sol","reasoning":"high","permissions":"workspace-write","elapsed":93.107,"status":"passed","checks":3,"tier_evidence":"CLI request","output_words":82,"tool_count":11,"note":""},{"id":"cli-short-ultrafast-qf03n1iu","client":"cli","workload":"short","speed":"ultrafast","network":"ethernet","model":"gpt-6.2-sol","reasoning":"high","permissions":"workspace-write","elapsed":11.822,"status":"passed","checks":2,"tier_evidence":"CLI request","output_words":71,"tool_count":7,"note":""},{"id":"cli-short-standard-iyjqzty0","client":"cli","workload":"short","speed":"standard","network":"ethernet","model":"gpt-6.2-sol","reasoning":"high","permissions":"workspace-write","elapsed":39.148,"status":"passed","checks":2,"tier_evidence":"CLI request","output_words":66,"tool_count":12,"note":""},{"id":"acp-long-3sgvpobn","client":"acp","workload":"long","speed":"standard","network":"ethernet","model":"gpt-6.2-sol","reasoning":"high","permissions":"workspace-write","elapsed":330.62,"status":"flagged","checks":8,"tier_evidence":"ACP session option","output_words":null,"tool_count":13,"note":"The runner cancelled 1 permission request. Fixture tests and independent checks passed."},{"id":"acp-medium-18gjt6uk","client":"acp","workload":"medium","speed":"standard","network":"ethernet","model":"gpt-6.2-sol","reasoning":"high","permissions":"workspace-write","elapsed":96.453,"status":"passed","checks":3,"tier_evidence":"ACP session option","output_words":null,"tool_count":12,"note":""},{"id":"acp-short-ni4s5v75","client":"acp","workload":"short","speed":"standard","network":"ethernet","model":"gpt-6.2-sol","reasoning":"high","permissions":"workspace-write","elapsed":32.793,"status":"passed","checks":2,"tier_evidence":"ACP session option","output_words":null,"tool_count":9,"note":""},{"id":"t3-09","client":"t3","workload":"ui","speed":"ultrafast","model":"gpt-6.2-sol","reasoning":"high","network":"ethernet","permissions":"Full Access","elapsed":63.289,"status":"passed","checks":2,"tier_evidence":"Codex app-server acknowledgement","note":"2 browser clicks verified."},{"id":"t3-08","client":"t3","workload":"ui","speed":"standard","model":"gpt-6.2-sol","reasoning":"high","network":"ethernet","permissions":"Full Access","elapsed":93.746,"status":"passed","checks":2,"tier_evidence":"Codex app-server acknowledgement","note":"2 browser clicks verified."},{"id":"t3-07","client":"t3","workload":"long","speed":"ultrafast","model":"gpt-6.2-sol","reasoning":"high","network":"ethernet","permissions":"Full Access","elapsed":128.97,"status":"passed","checks":8,"tier_evidence":"Codex app-server acknowledgement","note":"The grading shell could not bind loopback. T3 ran the live integration suite and the independent grader tested HTTP in-process."},{"id":"t3-06","client":"t3","workload":"long","speed":"standard","model":"gpt-6.2-sol","reasoning":"high","network":"ethernet","permissions":"Full Access","elapsed":427.514,"status":"passed","checks":8,"tier_evidence":"Codex app-server acknowledgement","note":"The grading shell could not bind loopback. T3 ran the live integration suite and the independent grader tested HTTP in-process."},{"id":"t3-05","client":"t3","workload":"medium","speed":"standard","model":"gpt-6.2-astra","reasoning":"high","network":"ethernet","permissions":"Full Access","elapsed":52.312,"status":"passed","checks":3,"tier_evidence":"Codex app-server acknowledgement","note":""},{"id":"t3-04","client":"t3","workload":"medium","speed":"ultrafast","model":"gpt-6.2-sol","reasoning":"high","network":"ethernet","permissions":"Full Access","elapsed":30.898,"status":"passed","checks":3,"tier_evidence":"Codex app-server acknowledgement","note":""},{"id":"t3-03","client":"t3","workload":"medium","speed":"standard","model":"gpt-6.2-sol","reasoning":"high","network":"ethernet","permissions":"Full Access","elapsed":118.892,"status":"passed","checks":3,"tier_evidence":"Codex app-server acknowledgement","note":""},{"id":"t3-02","client":"t3","workload":"short","speed":"ultrafast","model":"gpt-6.2-sol","reasoning":"high","network":"ethernet","permissions":"Full Access","elapsed":15.928,"status":"passed","checks":2,"tier_evidence":"Codex app-server acknowledgement","note":""},{"id":"t3-01","client":"t3","workload":"short","speed":"standard","model":"gpt-6.2-sol","reasoning":"high","network":"ethernet","permissions":"Full Access","elapsed":28.301,"status":"passed","checks":2,"tier_evidence":"Codex app-server acknowledgement","note":""}]</script>
 <script>"use strict";
 
 const select = (selector) => document.querySelector(selector);
 const records = JSON.parse(select("#benchmark-data").textContent);
 const clients = { cli: "Native CLI", t3: "T3 Code", acp: "ACP" };
 const workloads = {
-  stream: "Text streaming", short: "Short coding", medium: "Medium coding",
-  long: "Long coding", ui: "Local UI", preflight: "Preflight",
+  short: "Short coding", medium: "Medium coding", long: "Long coding", ui: "Local UI",
 };
 const speeds = { standard: "Standard", ultrafast: "Ultrafast" };
 const networks = { ethernet: "Ethernet" };
@@ -1449,13 +1451,13 @@ const outcomes = {
 const models = {
   "gpt-6.2-sol": "GPT-6.2 Sol",
   "gpt-6.2-astra": "GPT-6.2 Astra",
-  "gpt-6-astra": "GPT-6 Astra",
 };
 const accessModes = {
   "workspace-write": "Workspace write", "full-access": "Full Access",
   fullAccess: "Full Access", "danger-full-access": "Full Access",
 };
-const matrix = ["stream", "short", "medium", "long"];
+const matrix = ["short", "medium", "long"];
+const comparisonModel = "gpt-6.2-sol";
 const pairedClients = ["cli", "t3"];
 const comparisons = new Map();
 
@@ -1482,10 +1484,9 @@ function comparison(workload, client, speed) {
 }
 
 for (const record of records) {
-  const expectedModel = record.workload === "stream" ? "gpt-6-astra" : "gpt-6.2-sol";
   if (matrix.includes(record.workload) && pairedClients.includes(record.client)
       && record.status === "passed" && record.network === "ethernet"
-      && record.model === expectedModel && record.reasoning === "high") {
+      && record.model === comparisonModel && record.reasoning === "high") {
     comparisons.set([record.workload, record.client, record.speed].join("/"), record.elapsed);
   }
 }
@@ -1539,7 +1540,7 @@ for (const button of chartButtons) {
 showChart("ultrafast");
 
 const t3Ui = Object.fromEntries(records
-  .filter((record) => record.client === "t3" && record.workload === "ui" && record.status === "passed")
+  .filter((record) => record.client === "t3" && record.workload === "ui" && record.model === comparisonModel && record.status === "passed")
   .map((record) => [record.speed, record.elapsed]));
 
 for (const workload of [...matrix, "ui"]) {
@@ -1583,7 +1584,7 @@ function runRow(record) {
     heading,
     node("td", clients[record.client]),
     node("td", speeds[record.speed] || "—"),
-    node("td", networks[record.network] || "—"),
+    node("td", models[record.model] || record.model),
     node("td", duration(record.elapsed), "text-right tabular-nums")
   );
   const outcome = node("td");
@@ -1593,7 +1594,7 @@ function runRow(record) {
   const action = node("td", null, "text-right");
   const button = node("button", "Details", "secondary-button");
   button.type = "button";
-  button.setAttribute("aria-label", ["Details", clients[record.client], workloads[record.workload], speeds[record.speed], outcomes[record.status]].filter(Boolean).join(", "));
+  button.setAttribute("aria-label", ["Details", clients[record.client], workloads[record.workload], models[record.model], speeds[record.speed], outcomes[record.status]].filter(Boolean).join(", "));
   button.addEventListener("click", () => showDetail(record));
   action.append(button);
   row.append(outcome, action);
@@ -1649,7 +1650,7 @@ function showDetail(record) {
   currentRun = record;
   select("#detail-client").textContent = [clients[record.client], speeds[record.speed]].filter(Boolean).join(" / ");
   select("#detail-title").textContent = workloads[record.workload];
-  const t3Reference = record.client === "acp" && record.speed === "standard" && record.network === "ethernet"
+  const t3Reference = record.client === "acp" && record.model === comparisonModel && record.speed === "standard" && record.network === "ethernet"
     ? comparison(record.workload, "t3", "standard")
     : null;
   const facts = [
